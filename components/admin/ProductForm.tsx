@@ -97,7 +97,7 @@ export default function ProductForm({
     const { data } = supabase.storage.from("product-images").getPublicUrl(path);
     if (target === "main") set("image_url", data.publicUrl);
     else setDraft((d) => ({ ...d, gallery_images: [...d.gallery_images, data.publicUrl] }));
-    if (product?.id) { const patch = target === "main" ? { image_url: data.publicUrl } : { gallery_images: [...draft.gallery_images, data.publicUrl] }; const { error: persistError } = await supabase.from("products").update(patch).eq("id", product.id); setUploading(""); if (persistError) { setError(`Image uploaded to storage but could not be attached to this product (${persistError.message}). Click Save Product to retry attaching it.`); return; } setNotice("Image uploaded and attached to this product."); } else { setUploading(""); setNotice("Image uploaded. Save the product to attach this image."); }
+    if (draft.id) { const patch = target === "main" ? { image_url: data.publicUrl } : { gallery_images: [...draft.gallery_images, data.publicUrl] }; const { error: persistError } = await supabase.from("products").update(patch).eq("id", draft.id); setUploading(""); if (persistError) { setError(`Image uploaded to storage but could not be attached to this product (${persistError.message}). Click Save Product to retry attaching it.`); return; } setNotice("Image uploaded and attached to this product."); } else { setUploading(""); setNotice("Image uploaded. Save the product to attach this image."); }
   };
 
   const submit = async (e: React.FormEvent) => {
@@ -311,7 +311,7 @@ export default function ProductForm({
       </section>
 
       <div className="flex flex-wrap gap-3">
-        <button type="submit" disabled={busy} className="btn-primary text-lg disabled:opacity-50">
+        <button type="submit" disabled={busy || Boolean(uploading)} className="btn-primary text-lg disabled:opacity-50">
           <Save size={19} /> {busy ? "Saving..." : draft.id ? "Save Product" : "Create Product"}
         </button>
         <button type="button" onClick={() => router.push("/admin/products")} className="btn-outline">Cancel</button>
