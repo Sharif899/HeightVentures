@@ -1,4 +1,4 @@
-// Phase 2 integration point. Only public anon configuration belongs in browser code.
+// Later phase integration point. Only public anon configuration belongs in browser code.
 // Never place a Supabase service role key in this project frontend.
 export const supabaseConfig = {
   url: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",

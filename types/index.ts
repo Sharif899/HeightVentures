@@ -1,2 +1,35 @@
-export type Category = { slug:string; name:string; description:string; image:string; alt:string };
-export type Product = { id:string; name:string; category:string; price:number; originalPrice?:number; image:string; alt:string; available:boolean; bestSeller?:boolean; unit:string };
+export type Category = { slug: string; name: string; description: string; image: string; alt: string };
+
+export type PackagingOption = { id: string; label: string; price: number; originalPrice?: number };
+
+export type Product = {
+  id: string;
+  slug: string;
+  name: string;
+  category: string;
+  categorySlug: string;
+  description: string;
+  keywords: string[];
+  image: string;
+  alt: string;
+  available: boolean;
+  featured?: boolean;
+  bestSeller?: boolean;
+  stock?: number;
+  createdAt: string;
+  packaging: PackagingOption[];
+};
+
+export type CartLine = {
+  productId: string;
+  slug: string;
+  name: string;
+  image: string;
+  alt: string;
+  packagingId: string;
+  packagingLabel: string;
+  unitPrice: number;
+  quantity: number;
+};
+
+export type CheckoutDetails = { name: string; phone: string; address: string; area: string; instructions?: string };

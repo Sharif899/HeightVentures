@@ -2,7 +2,7 @@ import Link from "next/link"; import { MapPin, MessageCircle, Phone } from "luci
 import Logo from "@/components/ui/Logo"; import { site, whatsappLink } from "@/config/site";
 const cols:[string,[string,string][]][]=[
  ["Company",[["About Us","/about"],["Contact Us","/contact"],["Our Products","/shop"]]],
- ["Shopping",[["Shop All","/shop"],["Chicken","/categories#chicken"],["Turkey","/categories#turkey"],["Fish and Seafood","/categories#fish"],["Meat","/categories#meat"],["Vegetables","/categories#vegetables"]]],
+ ["Shopping",[["Shop All","/shop"],["Chicken","/shop?category=chicken"],["Turkey","/shop?category=turkey"],["Fish","/shop?category=fish"],["Seafood","/shop?category=seafood"],["Meat","/shop?category=meat"],["Vegetables","/shop?category=vegetables"],["Your Cart","/cart"],["Checkout","/checkout"]]],
  ["Customer Support",[["Frequently Asked Questions","/faq"],["Delivery Information","/delivery"],["Privacy Policy","/privacy"],["Terms and Conditions","/terms"]]],
 ];
 export default function Footer(){return <footer className="bg-navy text-white mt-0"><div className="mx-auto max-w-7xl px-4 py-14 grid gap-10 md:grid-cols-2 lg:grid-cols-5">
