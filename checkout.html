@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout | Height Ventures Frozen Foods Osogbo</title><meta name="description" content="Checkout with your name phone Osogbo delivery address or pickup choice and send your order on WhatsApp.">
+<meta property="og:title" content="Checkout | Height Ventures"><meta property="og:description" content="Checkout with your name phone Osogbo delivery address or pickup choice and send your order on WhatsApp."><meta property="og:type" content="website"><meta property="og:image" content="/assets/cover.webp">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="stylesheet" href="/styles.css"></head>
+<body data-page="checkout"><a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap topin"><span>◎ Quality Frozen Foods Delivered in Osogbo</span><span data-setting="hours">Open daily. Confirm today hours on WhatsApp.</span><a href="tel:+2348062783258">Call 0806 278 3258</a></div></header>
+<nav class="nav wrap" aria-label="Main"><a class="brand" href="/"><img class="logoimg" src="/assets/logo.svg" alt="Height Ventures logo"><span>Height <b>Ventures</b><small>FROZEN FOODS</small></span></a>
+<div class="links"><a href="/">Home</a><a href="/shop">Shop</a><a href="/shop">Categories</a><a href="/about">About Us</a><a href="/contact">Contact</a></div>
+<div class="navacts"><a class="iconbtn" href="/shop" aria-label="Search products">🔍</a><a class="iconbtn" href="/admin" aria-label="Owner account">👤</a><a class="cartbtn" href="/cart" aria-label="Open cart">🛒 <span id="cartCount">0</span></a><a class="btn" href="/shop">Order Now</a></div></nav>
+<main id="main">
+<section class="wrap pagehead"><span class="pill">Almost done</span><h1>Checkout</h1><p>Fill your details, check the order summary, then send everything to Height Ventures on WhatsApp.</p></section>
+<section class="wrap cartlayout"><form class="panel" id="checkoutForm" novalidate><h2>Your details</h2>
+<label>Full name<input id="custName" autocomplete="name" required></label>
+<label>Phone number<input id="custPhone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+<fieldset><legend>Delivery or pickup</legend>
+<label class="check"><input type="radio" name="fulfilment" value="delivery" checked> Delivery in Osogbo</label>
+<label class="check"><input type="radio" name="fulfilment" value="pickup"> Pickup by arrangement</label></fieldset>
+<label id="addressWrap">Delivery address in Osogbo<textarea id="custAddress" rows="3" autocomplete="street-address"></textarea></label>
+<label>Delivery note<textarea id="custNote" rows="3" placeholder="Landmark, preferred time, or any instruction"></textarea></label>
+<label class="honeypot" aria-hidden="true">Company website<input id="checkoutWebsite" name="companyWebsite" tabindex="-1" autocomplete="off"></label><p class="msg error" id="checkoutMsg" role="alert"></p>
+<button class="btn big full" id="checkout" type="submit">Order on WhatsApp</button>
+<p class="note">WhatsApp will open with your full order. Press send there. Height Ventures will confirm availability, delivery fee and payment in the chat.</p></form>
+<aside class="panel summary"><h2>Order summary</h2><div id="checkoutLines"></div>
+<div class="emptybox" id="checkoutEmpty" hidden><h2>Your cart is empty</h2><p>Add items first, then come back to checkout.</p><a class="btn" href="/shop">Go to shop</a></div>
+<div class="sumrow"><span>Items</span><b id="sumCount">0</b></div><div class="sumrow totalrow"><span>Total</span><b id="cartTotal">₦0</b></div>
+<p class="note" data-setting="delivery"></p><a class="btn ghost full" href="/cart">Back to cart</a></aside></section>
+</main>
+<footer><div class="wrap footgrid">
+<div><a class="brand" href="/"><img class="logoimg" src="/assets/logo.svg" alt="Height Ventures logo"><span>Height <b>Ventures</b><small>FROZEN FOODS</small></span></a><p data-setting="about">Quality frozen foods for homes and businesses in Osogbo.</p></div>
+<div><h3>Shop</h3><a href="/shop">All products</a><a href="/shop?category=Chicken">Chicken</a><a href="/shop?category=Fish">Fish</a><a href="/shop?category=Turkey">Turkey</a><a href="/shop?category=Seafood">Seafood</a></div>
+<div><h3>Order</h3><a href="/cart">Your cart</a><a href="/checkout">Checkout</a><a data-whatsapp target="_blank" rel="noopener">Order on WhatsApp</a><a href="tel:+2348062783258">Call 0806 278 3258</a></div>
+<div><h3>Company</h3><a href="/about">About us</a><a href="/contact">Contact us</a><a href="/admin">Owner admin</a><p data-setting="location">Osogbo, Osun State</p><p data-setting="hours">Open daily. Confirm today hours on WhatsApp.</p></div>
+</div><div class="wrap foot"><span>Height Ventures Frozen Foods Osogbo</span><span>Order on WhatsApp 0806 278 3258</span></div></footer>
+<nav class="mobilenav" aria-label="Mobile"><a href="/">⌂<span>Home</span></a><a href="/shop">▦<span>Shop</span></a><a href="/cart">🛒<span>Cart</span></a><a href="/admin">👤<span>Account</span></a></nav><a class="wa" data-whatsapp target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="/lib/core.js"></script><script src="/app.js"></script></body></html>
