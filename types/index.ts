@@ -1,6 +1,6 @@
 export type Category = { slug: string; name: string; description: string; image: string; alt: string };
 
-export type PackagingOption = { id: string; label: string; price: number; originalPrice?: number };
+export type PackagingOption = { id: string; label: string; price: number; originalPrice?: number; wholesalePrice?: number; stock?: number };
 
 export type Product = {
   id: string;
@@ -16,6 +16,7 @@ export type Product = {
   featured?: boolean;
   bestSeller?: boolean;
   stock?: number;
+  gallery?: string[];
   createdAt: string;
   packaging: PackagingOption[];
 };

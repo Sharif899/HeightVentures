@@ -1,6 +1,6 @@
 import Image from "next/image"; import Link from "next/link";
 import { ArrowRight, BadgeCheck, Building2, Headphones, MessageCircle, PackageCheck, ShieldCheck, ShoppingBasket, Snowflake, Truck, Users } from "lucide-react";
-import { categories, products } from "@/data/demo"; import { CategoryCard, ProductCard } from "@/components/products/Cards";
+import { categories as demoCategories, products as demoProducts } from "@/data/demo"; import type { Category, Product } from "@/types"; import { CategoryCard, ProductCard } from "@/components/products/Cards";
 import Newsletter from "@/components/ui/Newsletter"; import { whatsappLink } from "@/config/site";
 export function Hero(){return <section className="relative overflow-hidden bg-gradient-to-br from-ice via-white to-emerald-50"><div className="snow"/>
  <div className="relative mx-auto max-w-7xl px-4 py-14 sm:py-20 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
@@ -13,10 +13,10 @@ export function Hero(){return <section className="relative overflow-hidden bg-gr
    <div className="absolute -bottom-5 left-4 sm:left-8 bg-white rounded-2xl shadow-soft px-5 py-4 flex items-center gap-3"><span className="bg-emerald-50 text-emeraldbrand rounded-full p-3"><MessageCircle/></span><span><strong className="block text-navy">Order on WhatsApp</strong><span className="text-sm">0806 278 3258</span></span></div>
    <div className="absolute -top-4 right-4 bg-navy text-white rounded-2xl shadow-soft px-5 py-3 font-bold flex gap-2 items-center"><Truck size={19}/> Osogbo, Nigeria</div></div>
  </div></section>}
-export function Categories(){return <section className="section"><div className="text-center max-w-2xl mx-auto"><p className="eyebrow">Categories</p><h2 className="h2 mt-3">Shop By Category</h2><p className="mt-4 text-lg">Find the frozen food products you need for your home or business.</p></div>
+export function Categories({ categories = demoCategories }: { categories?: Category[] } = {}){return <section className="section"><div className="text-center max-w-2xl mx-auto"><p className="eyebrow">Categories</p><h2 className="h2 mt-3">Shop By Category</h2><p className="mt-4 text-lg">Find the frozen food products you need for your home or business.</p></div>
  <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">{categories.map(c=><CategoryCard key={c.slug} category={c}/>)}</div></section>}
-export function Featured(){return <section className="bg-mist"><div className="section"><div className="flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow">Popular Choices</p><h2 className="h2 mt-3">Explore Our Popular Products</h2><p className="mt-4 text-lg">Quality frozen food selections for your everyday needs.</p></div><Link href="/shop" className="btn-outline">View All Products <ArrowRight size={17}/></Link></div>
- <p className="mt-5 bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl px-4 py-3 font-semibold">Demonstration products and illustrative prices. Add to cart and send your order on WhatsApp, where Height Ventures confirms availability and current price.</p>
+export function Featured({ products = demoProducts, notice }: { products?: Product[]; notice?: string } = {}){return <section className="bg-mist"><div className="section"><div className="flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow">Popular Choices</p><h2 className="h2 mt-3">Explore Our Popular Products</h2><p className="mt-4 text-lg">Quality frozen food selections for your everyday needs.</p></div><Link href="/shop" className="btn-outline">View All Products <ArrowRight size={17}/></Link></div>
+ {notice ? <p className="mt-5 bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl px-4 py-3 font-semibold">{notice}</p> : null}
  <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">{products.map(p=><ProductCard key={p.id} product={p}/>)}</div></div></section>}
 export function Promo(){return <section className="section"><div className="relative overflow-hidden rounded-[2.2rem] bg-navy text-white grid lg:grid-cols-2 shadow-soft">
  <div className="p-8 sm:p-12 lg:p-16 relative z-10"><p className="eyebrow text-emerald-300">Retail and Wholesale</p><h2 className="text-4xl sm:text-5xl font-black mt-3">Quality Frozen Foods. Better Value.</h2>

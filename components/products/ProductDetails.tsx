@@ -7,7 +7,7 @@ import { naira } from "@/lib/format";
 import { whatsappLink } from "@/config/site";
 import { useCart } from "@/components/cart/CartProvider";
 
-export default function ProductDetails({ product }: { product: Product }) {
+export default function ProductDetails({ product, notice }: { product: Product; notice?: string }) {
   const { add } = useCart();
   const [packagingId, setPackagingId] = useState(product.packaging[0].id);
   const [quantity, setQuantity] = useState(1);
@@ -49,14 +49,14 @@ export default function ProductDetails({ product }: { product: Product }) {
           </div>
         </div>
         <div>
-          <p className="text-sm font-semibold text-slate-500">Illustrative price for {option.label}</p>
+          <p className="text-sm font-semibold text-slate-500">Price for {option.label}{option.stock != null ? ` · ${option.stock} in stock` : ""}</p>
           <p className="text-4xl font-black text-deep">{naira(option.price * quantity)}</p>
           {quantity > 1 && <p className="text-sm font-semibold text-slate-500">{quantity} x {naira(option.price)}</p>}
         </div>
       </div>
 
       <div className="mt-7 flex flex-wrap gap-3">
-        <button disabled={!product.available} onClick={() => add(product, option.id, quantity)} className="btn-primary disabled:opacity-40">
+        <button disabled={!product.available || option.stock === 0} onClick={() => add(product, option.id, quantity)} className="btn-primary disabled:opacity-40">
           <ShoppingCart size={18} /> {product.available ? "Add to Cart" : "Currently Unavailable"}
         </button>
         <Link href="/cart" className="btn-outline">View Cart</Link>
@@ -64,7 +64,7 @@ export default function ProductDetails({ product }: { product: Product }) {
           <MessageCircle size={18} className="text-emeraldbrand" /> Ask on WhatsApp
         </a>
       </div>
-      <p className="mt-5 rounded-2xl bg-amber-50 px-4 py-3 font-semibold text-amber-900">Illustrative demonstration price. Height Ventures will confirm availability, current price and delivery fee on WhatsApp before your order is final.</p>
+      {notice ? <p className="mt-5 rounded-2xl bg-amber-50 px-4 py-3 font-semibold text-amber-900">{notice}</p> : <p className="mt-5 rounded-2xl bg-ice px-4 py-3 font-semibold text-navy">Height Ventures confirms availability and delivery fee on WhatsApp before your order is final.</p>}
     </div>
   );
 }

@@ -31,8 +31,21 @@ export default function CartProvider({ children }: { children: React.ReactNode }
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    try { setLines(parseCart(window.localStorage.getItem(CART_STORAGE_KEY), products)); } catch { setLines([]); }
-    setReady(true);
+    let cancelled = false;
+    (async () => {
+      let catalogue = products;
+      try {
+        const res = await fetch("/api/catalogue", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.products)) catalogue = data.products;
+        }
+      } catch { /* offline: demonstration catalogue revalidation */ }
+      if (cancelled) return;
+      try { setLines(parseCart(window.localStorage.getItem(CART_STORAGE_KEY), catalogue)); } catch { setLines([]); }
+      setReady(true);
+    })();
+    return () => { cancelled = true; };
   }, []);
   useEffect(() => {
     if (!ready) return;

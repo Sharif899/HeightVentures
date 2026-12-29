@@ -3,15 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
-import { products } from "@/data/demo";
+import { getCatalogue } from "@/lib/storefront";
 import { findProduct, relatedProducts } from "@/lib/catalogue";
 import { ProductCard } from "@/components/products/Cards";
 import ProductDetails from "@/components/products/ProductDetails";
 
-export function generateStaticParams() { return products.map((p) => ({ slug: p.slug })); }
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  const { products } = await getCatalogue();
   const product = findProduct(products, slug);
   if (!product) return { title: "Product Not Found" };
   return { title: product.name, description: `${product.description} Order from Height Ventures in Osogbo on WhatsApp.`, openGraph: { title: `${product.name} | Height Ventures`, description: product.description, images: [product.image] } };
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const { products, message } = await getCatalogue();
   const product = findProduct(products, slug);
   if (!product) notFound();
   const related = relatedProducts(products, product);
@@ -35,7 +37,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <Image src={product.image} alt={product.alt} fill priority sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
           <span className={`absolute right-4 top-4 badge ${product.available ? "bg-white text-deep" : "bg-red-600 text-white"}`}>{product.available ? "Available" : "Out of stock"}</span>
         </div>
-        <ProductDetails product={product} />
+        <ProductDetails product={product} notice={message || undefined} />
       </div>
       {related.length > 0 && (
         <div className="mt-20">

@@ -1,13 +1,13 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { RotateCcw, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
-import { categories, products } from "@/data/demo";
+import type { Category, Product } from "@/types";
 import { filterProducts, type SortKey } from "@/lib/catalogue";
 import { ProductCard } from "@/components/products/Cards";
 
 const inputCls = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 font-semibold text-navy outline-none focus:border-emeraldbrand focus:ring-2 focus:ring-emeraldbrand/30";
 
-export default function ShopClient({ initialCategory = "all", initialQuery = "" }: { initialCategory?: string; initialQuery?: string }) {
+export default function ShopClient({ initialCategory = "all", initialQuery = "", products, categories }: { initialCategory?: string; initialQuery?: string; products: Product[]; categories: Category[] }) {
   const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState(categories.some((c) => c.slug === initialCategory) ? initialCategory : "all");
   const [availability, setAvailability] = useState<"all" | "available" | "unavailable">("all");
@@ -17,14 +17,14 @@ export default function ShopClient({ initialCategory = "all", initialQuery = "" 
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   useEffect(() => { setQuery(initialQuery); }, [initialQuery]);
-  useEffect(() => { if (categories.some((c) => c.slug === initialCategory)) setCategory(initialCategory); }, [initialCategory]);
+  useEffect(() => { if (categories.some((c) => c.slug === initialCategory)) setCategory(initialCategory); }, [categories, initialCategory]);
 
   const shown = useMemo(() => filterProducts(products, {
     query, categorySlug: category, availability,
     minPrice: minPrice === "" ? null : Number(minPrice),
     maxPrice: maxPrice === "" ? null : Number(maxPrice),
     sort,
-  }), [query, category, availability, minPrice, maxPrice, sort]);
+  }), [products, query, category, availability, minPrice, maxPrice, sort]);
 
   const clear = () => { setQuery(""); setCategory("all"); setAvailability("all"); setMinPrice(""); setMaxPrice(""); setSort("featured"); };
   const active = query || category !== "all" || availability !== "all" || minPrice || maxPrice;
