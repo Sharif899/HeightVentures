@@ -33,10 +33,10 @@ export default async function AdminDashboard() {
     <div>
       <p className="eyebrow">Height Ventures Admin</p>
       <h1 className="h2 mt-2">Dashboard</h1>
-      <p className="mt-2 text-lg">Real products, stock and orders from your Supabase database.</p>
+      <p className="mt-2 text-lg">Manage your products, stock and customer orders with ease.</p>
       {(productsRes.error || variantsRes.error || ordersRes.error) && (
         <p role="alert" className="mt-5 rounded-2xl bg-red-50 px-4 py-3 font-semibold text-red-700">
-          Some dashboard data could not load. Check that the Phase 3 migration has run in Supabase.
+          Some dashboard data could not load. Please try again shortly.
         </p>
       )}
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

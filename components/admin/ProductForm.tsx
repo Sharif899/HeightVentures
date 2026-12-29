@@ -252,7 +252,7 @@ export default function ProductForm({
                   onChange={(e) => e.target.files?.[0] && upload(e.target.files[0], "gallery")} />
               </label>
             </div>
-            <p className="text-sm font-semibold text-slate-500">JPEG, PNG, WebP or AVIF. Maximum 5 MB. Images are stored in Supabase Storage.</p>
+            <p className="text-sm font-semibold text-slate-500">JPEG, PNG, WebP or AVIF. Maximum 5 MB. Images are saved securely to your shop.</p>
             {draft.gallery_images.length > 0 && (
               <div className="flex flex-wrap gap-3">
                 {draft.gallery_images.map((src, i) => (

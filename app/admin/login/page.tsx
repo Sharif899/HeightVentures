@@ -65,7 +65,7 @@ function LoginForm() {
         {busy ? <LockKeyhole size={19} /> : <LogIn size={19} />} {busy ? "Signing in..." : "Sign In"}
       </button>
       <p className="mt-4 text-center text-sm font-semibold text-slate-500">
-        No public registration. Admin accounts are created by the owner in Supabase.
+        No public registration. Admin accounts are created by the owner.
       </p>
       <Link href="/" className="mt-3 block text-center font-bold text-deep hover:underline">Back to Shop</Link>
     </form>
