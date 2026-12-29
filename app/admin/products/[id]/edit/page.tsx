@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import ProductForm, { variantToDraft } from "@/components/admin/ProductForm";
+import ProductForm from "@/components/admin/ProductForm"; import { variantToDraft } from "@/lib/variant-draft";
 import { getAdminContext } from "@/lib/admin";
 
 export const dynamic = "force-dynamic";
