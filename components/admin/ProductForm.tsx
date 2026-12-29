@@ -158,7 +158,7 @@ export default function ProductForm({
         original_price_kobo: v.original_price === "" ? null : nairaToKobo(Number(v.original_price)),
         stock_quantity: Number(v.stock_quantity),
         low_stock_threshold: Math.max(0, Number(v.low_stock_threshold) || 0),
-        sku: v.sku.trim() || null,
+        sku: (v.sku || "").trim() || null,
         active: v.active,
       };
       let variantId = v.id;
