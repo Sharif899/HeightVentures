@@ -20,7 +20,7 @@ export function ProductCard({product}:{product:Product}){
    <span className={`absolute right-3 top-3 badge ${product.available?"bg-white text-deep":"bg-red-600 text-white"}`}>{product.available?"Available":"Out of stock"}</span></Link>
   <div className="p-5 flex flex-col grow"><p className="text-xs font-bold tracking-widest uppercase text-emeraldbrand">{product.category}</p>
    <h3 className="text-lg font-extrabold text-navy mt-1"><Link href={`/products/${product.slug}`} className="hover:text-deep">{product.name}</Link></h3>
-   <p className="text-sm text-slate-500">From {first.label} · {product.packaging.length} packaging option{product.packaging.length>1?"s":""} · Illustrative price</p>
+   <p className="text-sm text-slate-500">From {first.label} · {product.packaging.length} packaging option{product.packaging.length>1?"s":""}</p>
    <div className="mt-3 flex items-baseline gap-2"><span className="text-2xl font-black text-deep">{naira(basePrice(product))}</span>{first.originalPrice&&<span className="line-through text-slate-400">{naira(first.originalPrice)}</span>}</div>
    <div className="mt-auto grid grid-cols-[1fr_auto] gap-2 pt-4">
     <button disabled={!product.available} onClick={()=>add(product,first.id,1)} className="btn-primary justify-center px-4 disabled:opacity-40 disabled:hover:translate-y-0" aria-label={product.available?`Add ${product.name} ${first.label} to cart`:`${product.name} unavailable`}><ShoppingCart size={17}/> {product.available?"Add to Cart":"Unavailable"}</button>
