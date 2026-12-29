@@ -65,7 +65,7 @@ export async function getCatalogue(): Promise<Catalogue> {
           categorySlug: category?.slug ?? "other",
           description: p.description ?? "",
           keywords: p.keywords ?? [],
-          image: p.image_url || "/images/hero.webp",
+          image: p.image_url || p.gallery_images?.[0] || "/images/hero.webp",
           gallery: p.gallery_images ?? [],
           alt: p.name,
           available: variants.some((v) => v.stock_quantity > 0),
