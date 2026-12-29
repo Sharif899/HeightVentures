@@ -97,7 +97,7 @@ export default function ProductForm({
     const { data } = supabase.storage.from("product-images").getPublicUrl(path);
     if (target === "main") set("image_url", data.publicUrl);
     else setDraft((d) => ({ ...d, gallery_images: [...d.gallery_images, data.publicUrl] }));
-    setNotice("Image uploaded.");
+    if (product?.id) { const patch = target === "main" ? { image_url: data.publicUrl } : { gallery_images: [...draft.gallery_images, data.publicUrl] }; const { error: persistError } = await supabase.from("products").update(patch).eq("id", product.id); setUploading(""); if (persistError) { setError(`Image uploaded to storage but could not be attached to this product (${persistError.message}). Click Save Product to retry attaching it.`); return; } setNotice("Image uploaded and attached to this product."); } else { setUploading(""); setNotice("Image uploaded. Save the product to attach this image."); }
   };
 
   const submit = async (e: React.FormEvent) => {
