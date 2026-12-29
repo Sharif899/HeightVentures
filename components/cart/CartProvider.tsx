@@ -1,7 +1,7 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
-import { products } from "@/data/demo";
+
 import { addToCart, cartCount, cartSubtotal, parseCart, removeLine, serializeCart, setQuantity, CART_STORAGE_KEY } from "@/lib/cart";
 import type { CartLine, Product } from "@/types";
 
@@ -33,7 +33,7 @@ export default function CartProvider({ children }: { children: React.ReactNode }
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      let catalogue = products;
+      let catalogue = [];
       try {
         const res = await fetch("/api/catalogue", { cache: "no-store" });
         if (res.ok) {

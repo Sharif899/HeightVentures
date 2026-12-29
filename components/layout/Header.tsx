@@ -9,7 +9,7 @@ export default function Header(){
  const submitSearch=(e:React.FormEvent)=>{e.preventDefault(); setSearchOpen(false); setOpen(false); router.push(query.trim()?`/shop?q=${encodeURIComponent(query.trim())}`:"/shop");};
  const searchForm=(id:string)=><form onSubmit={submitSearch} role="search" className="flex items-center gap-2">
    <label htmlFor={id} className="sr-only">Search products</label>
-   <input id={id} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search chicken, fish, prawns" autoFocus className="w-full min-w-0 rounded-full border border-slate-200 bg-mist px-4 py-2.5 font-semibold text-navy outline-none focus:border-emeraldbrand focus:ring-2 focus:ring-emeraldbrand/30"/>
+   <input id={id} value={query} onChange={e=>setQuery(e.target.value)} autoFocus className="w-full min-w-0 rounded-full border border-slate-200 bg-mist px-4 py-2.5 font-semibold text-navy outline-none focus:border-emeraldbrand focus:ring-2 focus:ring-emeraldbrand/30"/>
    <button type="submit" className="btn-primary px-4 py-2.5 shrink-0"><Search size={17}/> Search</button></form>;
  return <header className="sticky top-0 z-50 shadow-[0_8px_30px_rgba(16,42,67,.08)]">
   <div className="bg-deep text-white text-xs sm:text-sm"><div className="mx-auto max-w-7xl px-4 py-2 flex items-center justify-between gap-3"><p className="font-semibold">Quality Frozen Foods in Osogbo, Nigeria</p><div className="hidden sm:flex items-center gap-5"><a className="flex gap-1 items-center hover:underline" href={whatsappLink()}><Phone size={15}/>{site.whatsappDisplay}</a><span className="flex gap-1 items-center"><MapPin size={15}/>{site.location}</span></div></div></div>

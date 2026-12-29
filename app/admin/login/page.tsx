@@ -53,11 +53,11 @@ function LoginForm() {
       <div className="mt-7 grid gap-4">
         <div>
           <label htmlFor="admin-email" className="font-extrabold text-navy">Email</label>
-          <input id="admin-email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} className={`${inputCls} mt-1`} placeholder="owner@example.com" />
+          <input id="admin-email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} className={`${inputCls} mt-1`} />
         </div>
         <div>
           <label htmlFor="admin-password" className="font-extrabold text-navy">Password</label>
-          <input id="admin-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={`${inputCls} mt-1`} placeholder="Your admin password" />
+          <input id="admin-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={`${inputCls} mt-1`} />
         </div>
       </div>
       {error && <p role="alert" className="mt-4 rounded-2xl bg-red-50 px-4 py-3 font-semibold text-red-700">{error}</p>}

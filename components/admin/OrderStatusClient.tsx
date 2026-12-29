@@ -69,7 +69,7 @@ export default function OrderStatusClient({
         </div>
         <div>
           <label htmlFor="payment-method" className="font-extrabold text-navy">Payment Method</label>
-          <input id="payment-method" value={method} onChange={(e) => setMethod(e.target.value)} placeholder="Bank transfer, cash" className={`${inputCls} mt-1`} />
+          <input id="payment-method" value={method} onChange={(e) => setMethod(e.target.value)} className={`${inputCls} mt-1`} />
         </div>
       </div>
       <button onClick={save} disabled={busy} className="btn-primary mt-6 disabled:opacity-50">

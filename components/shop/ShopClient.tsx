@@ -49,11 +49,11 @@ export default function ShopClient({ initialCategory = "all", initialQuery = "",
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label htmlFor={`${prefix}-min`} className="font-bold text-navy">Min Price ₦</label>
-          <input id={`${prefix}-min`} type="number" min="0" inputMode="numeric" value={minPrice} onChange={(e) => setMinPrice(e.target.value)} placeholder="0" className={`${inputCls} mt-1`} />
+          <input id={`${prefix}-min`} type="number" min="0" inputMode="numeric" value={minPrice} onChange={(e) => setMinPrice(e.target.value)} className={`${inputCls} mt-1`} />
         </div>
         <div>
           <label htmlFor={`${prefix}-max`} className="font-bold text-navy">Max Price ₦</label>
-          <input id={`${prefix}-max`} type="number" min="0" inputMode="numeric" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder="Any" className={`${inputCls} mt-1`} />
+          <input id={`${prefix}-max`} type="number" min="0" inputMode="numeric" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} className={`${inputCls} mt-1`} />
         </div>
       </div>
       <div>
@@ -76,7 +76,7 @@ export default function ShopClient({ initialCategory = "all", initialQuery = "",
         <div className="relative grow">
           <Search size={19} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
           <label htmlFor="shop-search" className="sr-only">Search products</label>
-          <input id="shop-search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search chicken, catfish, prawns, vegetables" className="w-full rounded-full border border-slate-200 bg-white py-3.5 pl-11 pr-11 font-semibold text-navy shadow-soft outline-none focus:border-emeraldbrand focus:ring-2 focus:ring-emeraldbrand/30" />
+          <input id="shop-search" value={query} onChange={(e) => setQuery(e.target.value)} className="w-full rounded-full border border-slate-200 bg-white py-3.5 pl-11 pr-11 font-semibold text-navy shadow-soft outline-none focus:border-emeraldbrand focus:ring-2 focus:ring-emeraldbrand/30" />
           {query && <button onClick={() => setQuery("")} aria-label="Clear search" className="absolute right-3 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-navy hover:bg-ice"><X size={17} /></button>}
         </div>
         <button onClick={() => setFiltersOpen(!filtersOpen)} aria-expanded={filtersOpen} className="btn-outline justify-center lg:hidden"><SlidersHorizontal size={17} /> Filters and Sort</button>

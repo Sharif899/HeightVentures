@@ -96,13 +96,13 @@ export default function CheckoutPage() {
             <form onSubmit={submit} noValidate className="rounded-[1.6rem] border border-slate-100 bg-white p-6 shadow-soft">
               <h2 className="text-2xl font-black text-navy">Your Delivery Details</h2>
               <div className="mt-5 grid gap-4">
-                {field("name", "Customer Full Name", { autoComplete: "name", placeholder: "Your full name" })}
-                {field("phone", "Customer Phone Number", { autoComplete: "tel", inputMode: "tel", placeholder: "0800 000 0000" })}
-                {field("address", "Delivery Address", { autoComplete: "street-address", placeholder: "House, street and landmark" })}
+                {field("name", "Customer Full Name", { autoComplete: "name" })}
+                {field("phone", "Customer Phone Number", { autoComplete: "tel", inputMode: "tel" })}
+                {field("address", "Delivery Address", { autoComplete: "street-address" })}
                 {field("area", "Delivery Area in Osogbo", { placeholder: "Ring Road, Dada Estate, Oke Fia" })}
                 <div>
                   <label htmlFor="checkout-instructions" className="font-extrabold text-navy">Additional Instructions <span className="font-semibold text-slate-500">(optional)</span></label>
-                  <textarea id="checkout-instructions" value={details.instructions} onChange={set("instructions")} rows={3} placeholder="Call on arrival, preferred time, anything else" className={`${inputCls} mt-1`} />
+                  <textarea id="checkout-instructions" value={details.instructions} onChange={set("instructions")} rows={3} className={`${inputCls} mt-1`} />
                 </div>
               </div>
               {orderError && <p role="alert" className="mt-5 rounded-2xl bg-red-50 px-4 py-3 font-semibold text-red-700">{orderError}</p>}

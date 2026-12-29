@@ -85,7 +85,7 @@ export default function InventoryClient({ rows }: { rows: Row[] }) {
                 </div>
                 <div className="min-w-52 grow">
                   <label htmlFor={`reason-${r.id}`} className="text-sm font-extrabold text-navy">Reason</label>
-                  <input id={`reason-${r.id}`} value={draft(r).reason} placeholder="New delivery, stock count, spoilage"
+                  <input id={`reason-${r.id}`} value={draft(r).reason}
                     onChange={(e) => setDraft(r, { reason: e.target.value })}
                     className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 font-semibold text-navy outline-none focus:border-emeraldbrand" />
                 </div>

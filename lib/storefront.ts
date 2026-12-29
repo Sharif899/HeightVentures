@@ -1,10 +1,9 @@
-import { categories as demoCategories, products as demoProducts } from "@/data/demo";
 import { koboToNaira } from "@/lib/orders";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 import type { Category, Product } from "@/types";
 
-export type CatalogueSource = "supabase" | "demo" | "unavailable";
+export type CatalogueSource = "supabase"  | "unavailable";
 export type Catalogue = {
   source: CatalogueSource;
   categories: Category[];
@@ -12,10 +11,10 @@ export type Catalogue = {
   message: string;
 };
 
-const demoCatalogue = (): Catalogue => ({
-  source: "demo",
-  categories: demoCategories,
-  products: demoProducts,
+const emptyCatalogue = (): Catalogue => ({
+  source: "unavailable",
+  categories: [],
+  products: [],
   message:
     "Backend not configured yet. Demonstration catalogue with illustrative prices. Height Ventures confirms availability and current price on WhatsApp.",
 });
@@ -28,10 +27,10 @@ const demoCatalogue = (): Catalogue => ({
  * prices are never presented as live inventory.
  */
 export async function getCatalogue(): Promise<Catalogue> {
-  if (!isSupabaseConfigured) return demoCatalogue();
+  if (!isSupabaseConfigured) return emptyCatalogue();
   try {
     const supabase = await createClient();
-    if (!supabase) return demoCatalogue();
+    if (!supabase) return emptyCatalogue();
     const [catRes, prodRes, varRes] = await Promise.all([
       supabase.from("categories").select("*").eq("active", true).order("display_order"),
       supabase.from("products").select("*").eq("active", true).is("archived_at", null).order("created_at", { ascending: false }),

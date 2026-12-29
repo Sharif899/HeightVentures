@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Pencil, Plus, Save, Trash2 } from "lucide-react";
+import { Pencil, Plus, Save, Power } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 const inputCls =
@@ -38,11 +38,11 @@ export default function CategoriesClient({ categories }: { categories: Category[
     setForm({ id: "", name: "", slug: "", description: "", image: "", display_order: "0", active: true });
     router.refresh();
   };
-  const remove = async (c: Category) => {
-    if (!window.confirm(`Delete category ${c.name}? Products in it must be moved first.`)) return;
+  const toggleActive = async (c: Category) => {
+    if (c.active && !window.confirm(`Deactivate category ${c.name}? It will be hidden from the shop but kept safely.`)) return;
     const supabase = createClient();
     if (!supabase) return;
-    const { error: err } = await supabase.from("categories").delete().eq("id", c.id);
+    const { error: err } = await supabase.from("categories").update({ active: !c.active }).eq("id", c.id);
     if (err) setError(err.message);
     router.refresh();
   };
@@ -54,13 +54,13 @@ export default function CategoriesClient({ categories }: { categories: Category[
         {error && <p role="alert" className="mt-4 rounded-2xl bg-red-50 px-4 py-3 font-semibold text-red-700">{error}</p>}
         <div className="mt-5 grid gap-4">
           <div><label htmlFor="c-name" className="font-extrabold text-navy">Name</label>
-            <input id="c-name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value, slug: form.id ? form.slug : slugify(e.target.value) })} className={`${inputCls} mt-1`} placeholder="Chicken" /></div>
+            <input id="c-name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value, slug: form.id ? form.slug : slugify(e.target.value) })} className={`${inputCls} mt-1`} /></div>
           <div><label htmlFor="c-slug" className="font-extrabold text-navy">Slug</label>
-            <input id="c-slug" value={form.slug} onChange={(e) => setForm({ ...form, slug: slugify(e.target.value) })} className={`${inputCls} mt-1`} placeholder="chicken" /></div>
+            <input id="c-slug" value={form.slug} onChange={(e) => setForm({ ...form, slug: slugify(e.target.value) })} className={`${inputCls} mt-1`} /></div>
           <div><label htmlFor="c-desc" className="font-extrabold text-navy">Description</label>
             <textarea id="c-desc" rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className={`${inputCls} mt-1`} /></div>
           <div><label htmlFor="c-image" className="font-extrabold text-navy">Image Path or URL</label>
-            <input id="c-image" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} className={`${inputCls} mt-1`} placeholder="/images/chicken.webp" /></div>
+            <input id="c-image" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} className={`${inputCls} mt-1`} /></div>
           <div><label htmlFor="c-order" className="font-extrabold text-navy">Display Order</label>
             <input id="c-order" type="number" value={form.display_order} onChange={(e) => setForm({ ...form, display_order: e.target.value })} className={`${inputCls} mt-1`} /></div>
           <label className="flex items-center gap-2 font-bold text-navy">
@@ -87,7 +87,7 @@ export default function CategoriesClient({ categories }: { categories: Category[
             </span>
             <button onClick={() => setForm({ id: c.id, name: c.name, slug: c.slug, description: c.description ?? "", image: c.image ?? "", display_order: String(c.display_order), active: c.active })}
               className="btn-outline px-4 py-2 text-sm"><Pencil size={15} /> Edit</button>
-            <button onClick={() => remove(c)} className="inline-flex items-center gap-1 rounded-full bg-red-50 px-4 py-2 text-sm font-bold text-red-700 hover:bg-red-100"><Trash2 size={15} /> Delete</button>
+            <button onClick={() => toggleActive(c)} className="inline-flex items-center gap-1 rounded-full bg-red-50 px-4 py-2 text-sm font-bold text-red-700 hover:bg-red-100"><Power className="h-4 w-4" /> {c.active ? "Deactivate" : "Reactivate"}</button>
           </article>
         ))}
       </div>

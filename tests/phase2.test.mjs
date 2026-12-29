@@ -1,5 +1,5 @@
 import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
-const { products, categories } = await import("../data/demo.ts");
+const { products, categories } = await import("./fixtures/catalogue.ts");
 const { filterProducts, searchProducts, findProduct, relatedProducts, basePrice } = await import("../lib/catalogue.ts");
 const cart = await import("../lib/cart.ts");
 const wa = await import("../lib/whatsapp.ts");

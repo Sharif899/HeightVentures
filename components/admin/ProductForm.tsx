@@ -194,11 +194,11 @@ export default function ProductForm({
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="p-name" className="font-extrabold text-navy">Product Name</label>
-            <input id="p-name" value={draft.name} onChange={(e) => { set("name", e.target.value); if (!draft.id) set("slug", slugify(e.target.value)); }} className={`${inputCls} mt-1`} placeholder="Frozen Catfish" />
+            <input id="p-name" value={draft.name} onChange={(e) => { set("name", e.target.value); if (!draft.id) set("slug", slugify(e.target.value)); }} className={`${inputCls} mt-1`} />
           </div>
           <div>
             <label htmlFor="p-slug" className="font-extrabold text-navy">Slug</label>
-            <input id="p-slug" value={draft.slug} onChange={(e) => set("slug", slugify(e.target.value))} className={`${inputCls} mt-1`} placeholder="frozen-catfish" />
+            <input id="p-slug" value={draft.slug} onChange={(e) => set("slug", slugify(e.target.value))} className={`${inputCls} mt-1`} />
           </div>
           <div>
             <label htmlFor="p-category" className="font-extrabold text-navy">Category</label>
@@ -209,11 +209,11 @@ export default function ProductForm({
           </div>
           <div>
             <label htmlFor="p-keywords" className="font-extrabold text-navy">Search Keywords</label>
-            <input id="p-keywords" value={draft.keywords} onChange={(e) => set("keywords", e.target.value)} className={`${inputCls} mt-1`} placeholder="catfish, pepper soup" />
+            <input id="p-keywords" value={draft.keywords} onChange={(e) => set("keywords", e.target.value)} className={`${inputCls} mt-1`} />
           </div>
           <div className="sm:col-span-2">
             <label htmlFor="p-desc" className="font-extrabold text-navy">Description</label>
-            <textarea id="p-desc" rows={4} value={draft.description} onChange={(e) => set("description", e.target.value)} className={`${inputCls} mt-1`} placeholder="Describe the product, storage and best uses." />
+            <textarea id="p-desc" rows={4} value={draft.description} onChange={(e) => set("description", e.target.value)} className={`${inputCls} mt-1`} />
           </div>
         </div>
         <div className="mt-5 flex flex-wrap gap-5 font-bold text-navy">
@@ -238,7 +238,7 @@ export default function ProductForm({
           <div className="grid gap-4">
             <div>
               <label htmlFor="p-image" className="font-extrabold text-navy">Main Image URL</label>
-              <input id="p-image" value={draft.image_url} onChange={(e) => set("image_url", e.target.value)} className={`${inputCls} mt-1`} placeholder="/images/catfish2.webp or uploaded image URL" />
+              <input id="p-image" value={draft.image_url} onChange={(e) => set("image_url", e.target.value)} className={`${inputCls} mt-1`} />
             </div>
             <div className="flex flex-wrap gap-3">
               <label className="btn-outline cursor-pointer">
@@ -290,7 +290,7 @@ export default function ProductForm({
                 ] as const).map(([key, label, ph]) => (
                   <div key={key}>
                     <label htmlFor={`v-${i}-${key}`} className="text-sm font-extrabold text-navy">{label}</label>
-                    <input id={`v-${i}-${key}`} value={v[key]} placeholder={ph}
+                    <input id={`v-${i}-${key}`} value={v[key]}
                       inputMode={key.includes("price") || key.includes("stock") || key.includes("threshold") ? "numeric" : undefined}
                       onChange={(e) => setVariant(i, { [key]: e.target.value })} className={`${inputCls} mt-1`} />
                   </div>
