@@ -1,16 +1,1 @@
-{
-  "dependencies": {
-    "@vercel/blob": "^2.0.0"
-  },
-  "description": "Height Ventures frozen foods store Osogbo",
-  "engines": {
-    "node": ">=20"
-  },
-  "name": "heightventures",
-  "private": true,
-  "scripts": {
-    "start": "node scripts/dev.js",
-    "test": "node --test tests/core.test.js"
-  },
-  "version": "1.0.0"
-}
+{"name":"heightventures","version":"0.1.0","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start","typecheck":"tsc --noEmit","test":"node --test tests/*.test.mjs"},"dependencies":{"lucide-react":"^0.468.0","next":"^15.1.0","react":"^19.0.0","react-dom":"^19.0.0"},"devDependencies":{"@types/node":"^22.10.0","@types/react":"^19.0.0","@types/react-dom":"^19.0.0","autoprefixer":"^10.4.20","postcss":"^8.4.49","tailwindcss":"^3.4.17","typescript":"^5.7.2"}}

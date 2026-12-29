@@ -1,0 +1,15 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html{scroll-behavior:smooth} body{@apply bg-white text-slate-700 antialiased;} *{box-sizing:border-box}
+@layer components{
+.btn-primary{@apply inline-flex items-center gap-2 rounded-full bg-emeraldbrand px-6 py-3 font-bold text-white shadow-lg shadow-emerald-700/20 transition hover:bg-deep hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-emeraldbrand focus:ring-offset-2;}
+.btn-outline{@apply inline-flex items-center gap-2 rounded-full border-2 border-navy/15 bg-white px-6 py-3 font-bold text-navy transition hover:border-emeraldbrand hover:text-deep focus:outline-none focus:ring-2 focus:ring-emeraldbrand;}
+.iconbtn{@apply h-11 w-11 grid place-items-center rounded-full text-navy hover:bg-ice transition focus:outline-none focus:ring-2 focus:ring-emeraldbrand;}
+.badge{@apply rounded-full px-3 py-1 text-xs font-extrabold text-white shadow;}
+.section{@apply mx-auto max-w-7xl px-4 py-16 sm:py-20;}
+.eyebrow{@apply text-sm font-black tracking-[.25em] uppercase text-emeraldbrand;}
+.h2{@apply text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-navy;}
+}
+.reveal{animation:rise .7s ease both} @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.95) 1.5px,transparent 2px),radial-gradient(circle,rgba(53,182,232,.35) 1px,transparent 1.8px);background-size:90px 90px,140px 140px;animation:snow 14s linear infinite}
+@keyframes snow{to{background-position:40px 180px,-30px 220px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
