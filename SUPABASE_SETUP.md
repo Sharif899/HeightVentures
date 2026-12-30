@@ -108,7 +108,7 @@ admin access, set `active = false` on their `admin_profiles` row.
    states. No fake revenue is ever displayed.
 3. Add a category if needed, then add a product with real packaging, prices
    and stock, and upload a product image.
-4. Open the shop. The real product replaces the demonstration catalogue.
+4. Open the shop. The real product appears in the live catalogue.
 5. Place a test order through checkout. It appears under Admin, Orders as
    Awaiting Confirmation, and WhatsApp opens with the order number.
 6. Confirm the order in the dashboard and check stock reduced once in
@@ -135,8 +135,8 @@ select count(*) from public.orders;
 
 ## What happens before setup is complete
 
-Until the two environment variables are set, the shop shows the clearly
-labelled demonstration catalogue with illustrative prices, checkout hands off
+Until the two environment variables are set, the shop shows an empty
+catalogue with a temporarily unavailable notice, checkout hands off
 to WhatsApp without claiming an order number, and `/admin` shows an honest
 backend not connected state. Once Supabase is configured, the shop reads real
 active products, checkout creates a real order record before opening WhatsApp,
