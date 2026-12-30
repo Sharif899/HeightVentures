@@ -16,15 +16,15 @@ const emptyCatalogue = (): Catalogue => ({
   categories: [],
   products: [],
   message:
-    "Backend not configured yet. Demonstration catalogue with illustrative prices. Height Ventures confirms availability and current price on WhatsApp.",
+    "The live catalogue is temporarily unavailable. Height Ventures confirms availability and current price on WhatsApp.",
 });
 
 /**
  * Storefront catalogue. When Supabase is configured the shop reads real active
  * products and variants (RLS public read). When it is not configured the
- * clearly labelled demonstration catalogue is shown instead. When Supabase is
- * configured but unreachable, an honest unavailable state is returned and demo
- * prices are never presented as live inventory.
+ * empty catalogue is shown instead. When Supabase is
+ * configured but unreachable, an honest unavailable state is returned and no
+ * prices are presented as live inventory.
  */
 export async function getCatalogue(): Promise<Catalogue> {
   if (!isSupabaseConfigured) return emptyCatalogue();
