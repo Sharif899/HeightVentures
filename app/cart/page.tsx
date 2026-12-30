@@ -60,7 +60,7 @@ export default function CartPage() {
                 <div className="flex justify-between text-white/80"><dt>Delivery fee</dt><dd>To be confirmed</dd></div>
                 <div className="border-t border-white/20 pt-3 flex justify-between text-lg font-black"><dt>Grand total</dt><dd>To be confirmed</dd></div>
               </dl>
-              <p className="mt-4 text-sm text-white/80">Prices are illustrative demonstration prices. Height Ventures confirms availability, current price and delivery fee on WhatsApp.</p>
+              <p className="mt-4 text-sm text-white/80">Height Ventures confirms availability, current price and delivery fee on WhatsApp.</p>
               <Link href="/checkout" className="btn-primary mt-6 w-full justify-center">Proceed to Checkout <ArrowRight size={17} /></Link>
               <Link href="/shop" className="mt-3 flex w-full justify-center rounded-full border-2 border-white/30 px-6 py-3 font-bold transition hover:bg-white/10">Continue Shopping</Link>
             </aside>
