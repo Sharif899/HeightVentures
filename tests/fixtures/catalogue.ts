@@ -1,6 +1,6 @@
 import type { Category, Product } from "@/types";
-// Illustrative demonstration data only. Names, packaging and prices are examples, not verified
-// Height Ventures inventory or selling prices. Replace with verified Supabase data in a later phase.
+// Test fixture data only. Names, packaging and prices are examples, not verified
+// Height Ventures inventory or selling prices. Live products come from Supabase.
 export const categories: Category[] = [
  {slug:"chicken",name:"Chicken",description:"Whole chicken and favourite portions for home and business.",image:"/images/chicken.webp",alt:"Frozen whole chicken on ice"},
  {slug:"turkey",name:"Turkey",description:"Quality turkey selections for soups, grills and celebrations.",image:"/images/turkey.webp",alt:"Frozen turkey portions"},
