@@ -35,7 +35,7 @@ export default function CartPage() {
                       <div>
                         <h2 className="font-extrabold text-navy"><Link href={`/products/${line.slug}`} className="hover:text-deep">{line.name}</Link></h2>
                         <p className="text-sm font-semibold text-slate-500">Packaging: {line.packagingLabel}</p>
-                        <p className="text-sm font-semibold text-slate-500">Unit price: {naira(line.unitPrice)} <span className="font-normal">(illustrative)</span></p>
+                        <p className="text-sm font-semibold text-slate-500">Unit price: {naira(line.unitPrice)}</p>
                       </div>
                       <button onClick={() => remove(line.productId, line.packagingId)} aria-label={`Remove ${line.name} ${line.packagingLabel} from cart`} className="iconbtn shrink-0 text-red-600 hover:bg-red-50"><Trash2 size={18} /></button>
                     </div>
