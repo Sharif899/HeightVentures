@@ -20,6 +20,28 @@ const emptyCatalogue = (): Catalogue => ({
 });
 
 /**
+ * Each known product gets its own picture. An owner uploaded photo always
+ * wins; the generic hero picture never stands in for a named product, so
+ * homepage popular products do not all show the same image.
+ */
+const productImages: [RegExp, string][] = [
+  [/turkey[\s-]*wings?/, "/images/turkeywings.webp"],
+  [/shawa/, "/images/shawa.svg"],
+  [/titus|mackerel/, "/images/titus.webp"],
+  [/chicken/, "/images/chicken.webp"],
+  [/turkey/, "/images/turkey.webp"],
+  [/catfish/, "/images/catfish2.webp"],
+  [/prawn|shrimp/, "/images/prawns.webp"],
+];
+
+function productImage(p: any): string {
+  const uploaded = p.image_url || p.gallery_images?.[0];
+  if (uploaded && !uploaded.includes("/images/hero.webp")) return uploaded;
+  const key = `${p.slug ?? ""} ${p.name ?? ""}`.toLowerCase();
+  return productImages.find(([pattern]) => pattern.test(key))?.[1] ?? uploaded ?? "/images/hero.webp";
+}
+
+/**
  * Storefront catalogue. When Supabase is configured the shop reads real active
  * products and variants (RLS public read). When it is not configured the
  * empty catalogue is shown instead. When Supabase is
@@ -65,7 +87,7 @@ export async function getCatalogue(): Promise<Catalogue> {
           categorySlug: category?.slug ?? "other",
           description: p.description ?? "",
           keywords: p.keywords ?? [],
-          image: p.image_url || p.gallery_images?.[0] || "/images/hero.webp",
+          image: productImage(p),
           gallery: p.gallery_images ?? [],
           alt: p.name,
           available: variants.some((v) => v.stock_quantity > 0),
